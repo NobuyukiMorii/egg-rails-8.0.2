@@ -38,4 +38,11 @@ plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
-pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+# pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+if ENV["PUMA_PIDFILE"] && !ENV["PUMA_PIDFILE"].empty?
+  pidfile ENV["PUMA_PIDFILE"]
+end
+
+if ENV["PUMA_SOCKFILE"] && !ENV["PUMA_SOCKFILE"].empty?
+  bind "unix://#{ENV['PUMA_SOCKFILE']}"
+end
