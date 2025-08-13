@@ -23,5 +23,8 @@ module V802
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Load the configuration for the cache store
+    require Rails.root.join("config", "initializers", "cache")
   end
 end
