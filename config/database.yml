@@ -24,7 +24,7 @@ development:
 staging:
   primary: &staging_primary
     <<: *default
-    database: <%= ENV['SERVICE_NAME'] %>-test
+    database: <%= ENV['SERVICE_NAME'] %>-staging
   primary_replica:
     <<: *staging_primary
     replica: true
