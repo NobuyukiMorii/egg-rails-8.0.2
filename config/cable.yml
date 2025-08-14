@@ -1,10 +1,17 @@
+<% redis_url = "redis://#{ENV.fetch("IP_ADDRESS_PLATFORM_STORE")}/#{ENV.fetch("REDIS_DATABASE_ID", "0").to_i}" %>
+
 development:
   adapter: async
 
 test:
   adapter: test
 
+staging:
+  adapter: redis
+  url: <%= redis_url %>
+  channel_prefix: staging:cable
+
 production:
   adapter: redis
-  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: v8_0_2_production
+  url: <%= redis_url %>
+  channel_prefix: production:cable
