@@ -13,9 +13,7 @@ default: &default
 development:
   primary: &dev_primary
     <<: *default
-    host: platform-mysql8
-    username: root
-    password: ""
+    host: platform-store
     database: <%= ENV['SERVICE_NAME'] %>-development
   primary_replica:
     <<: *dev_primary
