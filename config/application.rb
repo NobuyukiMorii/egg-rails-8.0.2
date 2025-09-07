@@ -21,10 +21,21 @@ module V802
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    config.time_zone = 'Tokyo'
+
+    # Set ActiveRecord to use the local timezone (JST) for database records
+    config.active_record.default_timezone = :local
+
+    # Set the default language to Japanese
+    config.i18n.default_locale = :ja
 
     # Load the configuration for the cache store
     require Rails.root.join("config", "initializers", "cache")
+
+    # Use a custom daily-rotating logger with tagged logging
+    config.logger = Logger.new(Rails.root.join('log', "product.log"), 'daily')
+      .tap { |logger| logger.formatter = Logger::Formatter.new }
+      .then { |logger| ActiveSupport::TaggedLogging.new(logger) }
+
   end
 end

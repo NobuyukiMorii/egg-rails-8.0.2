@@ -63,3 +63,25 @@ end
 
 # Use Redis as the cache store for Rails.cache
 gem "redis", "~> 5.0"
+
+# Basically remove soft deletes records from the database
+gem 'paranoia'
+
+# Background job processing.
+gem 'delayed_job_active_record'
+gem 'daemons' 
+
+# HTML parsing.
+gem "nokogiri"
+
+# Library for performing Japanese morphological analysis
+gem 'natto'
+
+# Japanese morphological analysis engine using MeCab
+gem 'mecab'
+
+# Scheduling cron jobs
+gem 'whenever', require: false
+
+# Use letter_opener_web gem in the development environment for previewing emails in the browser.
+gem 'letter_opener_web', group: :development

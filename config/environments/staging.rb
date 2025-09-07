@@ -47,23 +47,26 @@ Rails.application.configure do
   config.active_support.report_deprecations = false
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
-  # config.active_job.queue_adapter = :resque
+  config.active_job.queue_adapter = :delayed_job
+
+  # Set SMTP delivery method.
+  config.action_mailer.delivery_method = :smtp
 
   # Ignore bad email addresses and do not raise email delivery errors.
-  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.raise_delivery_errors = true
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  config.action_mailer.default_url_options = { host: "#{Rails.env}.#{ENV['DOMAIN']}" }
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  # Specify outgoing SMTP server. 
+  config.action_mailer.smtp_settings = {
+    user_name: ENV['AWS_CREDENTIALS_ADMINISTRATOR_ACCESS_KEY'],
+    password: ENV['AWS_CREDENTIALS_ADMINISTRATOR_SECRET_KEY'],
+    address: 'email-smtp.ap-northeast-1.amazonaws.com',
+    domain: "#{Rails.env}.#{ENV['DOMAIN']}",
+    port: 587,
+    authentication: :plain
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

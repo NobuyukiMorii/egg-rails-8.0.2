@@ -9,6 +9,21 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # ────────────────────────────────────────────────
+  # Browser "noise" requests (favicon, .well-known)
+  # These routes just return 204 No Content to avoid
+  # cluttering development logs with RoutingError noise.
+  # Add more here if browsers/devtools hit extra endpoints.
+  # ────────────────────────────────────────────────
+  get "/.well-known/*path", to: proc { [204, {}, []] }
+  get "/favicon.ico",       to: proc { [204, {}, []] }
+
+  # ────────────────────────────────────────────────
+  # Mount letter_opener_web in the development environment
+  # ────────────────────────────────────────────────  
+  if Rails.env.development?
+    mount LetterOpenerWeb::Engine, at: "/letter_opener"
+  end
+
+  root "welcome#index"
 end
