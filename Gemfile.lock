@@ -403,7 +403,6 @@ DEPENDENCIES
   mecab
   mysql2 (~> 0.5)
   natto
-  nokogiri
   paranoia
   propshaft
   puma (>= 5.0)

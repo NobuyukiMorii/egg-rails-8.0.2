@@ -71,9 +71,6 @@ gem 'paranoia'
 gem 'delayed_job_active_record'
 gem 'daemons' 
 
-# HTML parsing.
-gem "nokogiri"
-
 # Library for performing Japanese morphological analysis
 gem 'natto'
 
