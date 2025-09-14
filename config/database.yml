@@ -10,27 +10,33 @@ default: &default
   password: <%= ENV['MYSQL_PASSWORD'] %>
   port: 3306
 
+default_development: &default_development
+  <<: *default
+  host: platform-store
+
 development:
-  primary: &dev_primary
-    <<: *default
-    host: platform-store
+  primary: &development_primary
+    <<: *default_development
     database: <%= ENV['SERVICE_NAME'] %>-development
-  primary_replica:
-    <<: *dev_primary
-    replica: true
+  shared: &development_shared
+    <<: *default_development
+    database: shared_development
+    database_tasks: false
 
 staging:
   primary: &staging_primary
     <<: *default
     database: <%= ENV['SERVICE_NAME'] %>-staging
-  primary_replica:
-    <<: *staging_primary
-    replica: true
+  shared: &staging_shared
+    <<: *default
+    database: shared_staging
+    database_tasks: false
 
 production:
-  primary: &prod_primary
+  primary: &production_primary
     <<: *default
     database: <%= ENV['SERVICE_NAME'] %>-production
-  primary_replica:
-    <<: *prod_primary
-    replica: true
+  shared: &production_shared
+    <<: *default
+    database: shared_production
+    database_tasks: false

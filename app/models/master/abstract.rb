@@ -1,3 +1,3 @@
-class Master::Abstract < ApplicationRecord
+class Master::Abstract < SharedRecord
   self.abstract_class = true
 end

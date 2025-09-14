@@ -25,13 +25,4 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_30_133213) do
     t.datetime "updated_at"
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
-
-  create_table "master_colors", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "name_key", null: false
-    t.string "color_code", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.datetime "deleted_at"
-  end
 end
