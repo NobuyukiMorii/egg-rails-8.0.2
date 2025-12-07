@@ -5,13 +5,13 @@ class WelcomeController < ApplicationController
   COUNTER_KEY    = "welcome.request_counter".freeze
 
   def index
-    # 1) 1時間固定のタイムスタンプ（初回のみ評価）
+    # 1) Fixed timestamp for 1 hour (evaluated only on first access)
     cached_at = Rails.cache.fetch(CACHED_AT_KEY, expires_in: 1.hour) { Time.current.iso8601(6) }
 
-    # 2) リクエストごとに +1
+    # 2) Increment by 1 for each request
     counter = Rails.cache.increment(COUNTER_KEY, 1, initial: 0)
 
-    # 3) 色リストを5分キャッシュ（いつキャッシュしたかも一緒に保存）
+    # 3) Cache color list for 5 minutes (also save when it was cached)
     colors_payload = Rails.cache.fetch(COLORS_KEY, expires_in: 5.minutes) do
       {
         cached_at: Time.current.iso8601(6),

@@ -1,24 +1,27 @@
-# config/locales ディレクトリ内のファイルは国際化に使用され、Rails によって自動的に読み込まれます。
-# 他のロケールを使用したい場合は、このディレクトリに必要なファイルを追加してください。
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# Japanese, add the necessary files in this directory.
 #
-# ロケールを使用するには、I18n.t を使用します：
+# To use the locales, use `I18n.t`:
 #
 #     I18n.t "hello"
 #
-# ビュー内では、これが単に t としてエイリアスされています：
+# In views, this is aliased to just `t`:
 #
 #     <%= t("hello") %>
 # 
-# 異なるロケールを使用するには、I18n.locale で設定します：
+# To use a different locale, set it with `I18n.locale`:
 #
-#     I18n.locale =
-# これにより、config/locales/es.yml の情報が使用されます。
+#     I18n.locale = :es
 #
-# API について詳しくは、Rails の国際化ガイドを 
-# https://guides.rubyonrails.org/i18n.html でご覧ください。
+# This would use the information in config/locales/es.yml.
 #
-# YAML は以下のケースに関係ない文字列をブーリアンとして解釈します：true、false、on、off、yes、no。
-# したがって、これらの文字列は文字列として解釈されるためには引用符で囲む必要があります。例えば：
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
 #
 #     en:
 #       "yes": yup
